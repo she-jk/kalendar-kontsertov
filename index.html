@@ -88,6 +88,51 @@ body.photo{background-size:cover;background-position:center;background-attachmen
 body.photo .app{margin-top:48px;margin-bottom:64px}
 body.photo .sheet{background:light-dark(rgb(255 255 255/.94),rgb(31 31 31/.94));box-shadow:0 20px 60px rgb(0 0 0/.25);backdrop-filter:blur(6px)}
 body.photo .proto{color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.6)}
+
+/* ===== Тема «кремовый лист + карточки» ===== */
+:root{--navy:#1d3461;--cream:#e8eef7;--card:#ffffff;--coral:#f25c3c;--pastc:#dde3ec;--outl:#bfc9d8;--lnc:#d3dbe7}
+body.s1{--cream:#e8eef7;--pastc:#d9e0eb;--outl:#bcc7d8;--lnc:#d3dbe7}
+body.s2{--cream:#f3f0ea;--pastc:#e4e0d9;--outl:#cfc8bc;--lnc:#e2ddd4}
+body.s3{--cream:#eceef2;--pastc:#dcdfe5;--outl:#c3c8d1;--lnc:#d9dce2}
+body.t{--ink:var(--navy);--mute:#6d7895;--line:var(--lnc);--soft:var(--pastc);--acc:var(--coral);--fest:var(--coral);--festink:#fff;--paper:var(--cream);color-scheme:light}
+body.t.navybg{background:var(--navy)!important;background-image:none!important}
+body.t .sheet{background:var(--cream)!important;backdrop-filter:none;box-shadow:0 20px 60px rgb(0 0 0/.25)}
+body.t h1{color:var(--navy)}
+body.t .yr{color:var(--navy)}
+body.t .proto{color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.5)}
+body.t .cal{border:0;margin-top:18px}
+body.t #weeks{display:grid;gap:8px}
+body.t .dows{margin-bottom:8px;column-gap:8px}
+body.t .dows div{border:0;text-align:center;font-size:14px;font-weight:700;color:var(--navy);padding:4px 0}
+body.t .dows div:nth-child(n+6){color:var(--coral)}
+body.t .wk{column-gap:8px;min-height:120px}
+body.t .bg{border:0;border-radius:14px;background:var(--card)}
+body.t .bg:not(.past):not(.out):hover{background:#f7f9fc}
+body.t .bg.out{background:transparent;outline:1.5px dashed var(--outl);outline-offset:-1.5px}
+body.t .bg.past{background:var(--pastc)}
+body.t .num{justify-self:end;padding:8px 12px 2px;color:var(--navy);text-align:right}
+body.t .num.out{color:#9aa5b8}
+body.t .num.past,body.t .num.past span,body.t .evs.past b,body.t .evs.past span{color:#9a948f!important}
+body.t .num.today{padding:14px 22px 2px}
+body.t .num.today path{stroke:var(--coral)}
+body.t .evs{padding:0 12px 12px}
+body.t .ev b{color:var(--navy)}
+body.t .ev{border-top-color:var(--lnc)}
+body.t .fb{background:var(--coral);color:#fff;border-radius:999px;margin:2px 6px}
+body.t .fb.past{background:#bdb3ab}
+body.t .dd>button,body.t .nav button{border-color:var(--outl);color:var(--navy);background:transparent}
+body.t .dd>button.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+body.t .nav button:hover{border-color:var(--navy)}
+body.t .reset{color:var(--coral)}
+body.t .drawer{background:var(--cream);color:var(--navy)}
+body.t .card h2{color:var(--navy)}
+body.t .lu span{background:var(--pastc)}
+body.t .lu span.mine{background:var(--coral)}
+body.t .pop{background:var(--card)}
+body.t .tip{background:var(--navy);color:var(--cream)}
+.switch{position:fixed;top:12px;right:16px;z-index:40;display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgb(0 0 0/.2)}
+.switch button{border:0;background:none;border-radius:999px;padding:8px 14px;font:500 14px Onest,sans-serif;color:#1d3461}
+.switch button[aria-pressed=true]{background:#1d3461;color:#fff}
 .dot{display:none}
 @media(max-width:700px){
 .proto{padding:10px 12px 0}.app{padding:0 8px}.sheet{padding:16px 10px 18px;border-radius:14px}
@@ -105,7 +150,7 @@ header{gap:8px}.nav{width:100%;margin-left:0}.nav .todayb{margin-right:auto}
 .hint{display:none}
 }
 .hint{font-size:13px;color:var(--mute);margin-top:12px}
-</style></head><body>
+</style></head><body class="t navybg s3">
 <div class="proto"><span id="upd"></span><button id="mTop" hidden></button><button id="mRight" hidden></button></div>
 <div class="app" id="app">
 <div class="sheet">
@@ -175,7 +220,7 @@ const CIRCLE='<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M30 4C18 1 5 
 const dayItems=s=>[...FEST.filter(f=>ok(f)&&f.s<=s&&f.e>=s),...EV.filter(e=>e.d===s&&ok(e))];
 const mobile=()=>matchMedia('(max-width:700px)').matches;
 /* Фоновые фото по месяцам: ключ — год-месяц (месяц с 0: 0 = январь, 11 = декабрь) */
-const BG={"2027-0": "img/bg02.jpg", "2027-11": "img/bg13.jpg", "2027-8": "img/bg10.jpg", "2027-7": "img/bg09.jpg", "2027-4": "img/bg06.jpg", "2027-9": "img/bg11.jpg", "2027-5": "img/bg07.jpg", "2027-1": "img/bg03.jpg", "2027-10": "img/bg12.jpg", "2027-6": "img/bg08.jpg", "2027-2": "img/bg04.jpg", "2026-11": "img/bg01.jpg", "2027-3": "img/bg05.jpg"};
+const BG={}; /* фото-фоны выключены: файлы лежат в img/, при желании их можно вернуть */
 const pre=(y,m)=>{const d=new Date(y,m,1),u=BG[d.getFullYear()+'-'+d.getMonth()];if(u){const i=new Image();i.src=u}};
 function setBg(y,m){pre(y,m-1);pre(y,m+1);const u=BG[y+'-'+m];document.body.classList.toggle('photo',!!u);document.body.style.backgroundImage=u?`url(${u})`:''}
 function renderCal(){
