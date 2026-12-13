@@ -250,8 +250,8 @@ function renderCal(){
   }
   $('weeks').innerHTML=html;
   $('dows').classList.toggle('past',iso(new Date(y,m+1,0))<todayS);
-  const minD=parse(EV.map(e=>e.d).sort()[0]);$('prev').disabled=y*12+m<=minD.getFullYear()*12+minD.getMonth();
-  const lastS=[...EV.map(e=>e.d),...FEST.map(f=>f.e)].sort().pop();const maxD=parse(lastS);$('next').disabled=y*12+m>=maxD.getFullYear()*12+maxD.getMonth();
+  const minD=parse([...EV.map(e=>e.d),...FEST.map(f=>f.s)].sort()[0]||todayS);$('prev').disabled=y*12+m<=minD.getFullYear()*12+minD.getMonth();
+  const lastS=[...EV.map(e=>e.d),...FEST.map(f=>f.e)].sort().pop();const maxD=parse(lastS||todayS);$('next').disabled=y*12+m>=maxD.getFullYear()*12+maxD.getMonth();
 }
 const find=id=>EV.find(e=>e.id===id)||FEST.find(f=>f.id===id);
 function inl(t){const L=[];t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>{L.push(`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);return `\u0000${L.length-1}\u0000`});
@@ -318,6 +318,7 @@ function toISO(v){v=(v||'').trim();let m;
   if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
   if(m=v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/))return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
   if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  if(m=v.toLowerCase().match(/^(\d{1,2})\s+([а-яё]+)\.?\s+(\d{4})/)){const mi=['янв','фев','мар','апр','ма','июн','июл','авг','сен','окт','ноя','дек'].findIndex(k=>m[2].startsWith(k));if(mi>=0)return `${m[3]}-${String(mi+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`}
   return ''}
 const list=v=>(v||'').replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim()).filter(Boolean);
 const g=(r,...ks)=>{for(const k of ks)if(r[k])return r[k];return ''};
