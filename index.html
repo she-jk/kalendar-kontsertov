@@ -175,9 +175,9 @@ const CIRCLE='<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M30 4C18 1 5 
 const dayItems=s=>[...FEST.filter(f=>ok(f)&&f.s<=s&&f.e>=s),...EV.filter(e=>e.d===s&&ok(e))];
 const mobile=()=>matchMedia('(max-width:700px)').matches;
 /* Фоновые фото по месяцам: ключ — год-месяц (месяц с 0: 0 = январь, 11 = декабрь) */
-const BG={"2026-11": "img/dec.jpg", "2027-5": "img/p1.jpg", "2027-0": "img/p5.jpg", "2027-1": "img/p3.jpg", "2027-2": "img/p2.jpg", "2027-3": "img/p4.jpg", "2027-4": "img/p0.jpg"};
-Object.values(BG).forEach(u=>{const i=new Image();i.src=u});
-function setBg(y,m){const u=BG[y+'-'+m];document.body.classList.toggle('photo',!!u);document.body.style.backgroundImage=u?`url(${u})`:''}
+const BG={"2027-0": "img/bg02.jpg", "2027-11": "img/bg13.jpg", "2027-8": "img/bg10.jpg", "2027-7": "img/bg09.jpg", "2027-4": "img/bg06.jpg", "2027-9": "img/bg11.jpg", "2027-5": "img/bg07.jpg", "2027-1": "img/bg03.jpg", "2027-10": "img/bg12.jpg", "2027-6": "img/bg08.jpg", "2027-2": "img/bg04.jpg", "2026-11": "img/bg01.jpg", "2027-3": "img/bg05.jpg"};
+const pre=(y,m)=>{const d=new Date(y,m,1),u=BG[d.getFullYear()+'-'+d.getMonth()];if(u){const i=new Image();i.src=u}};
+function setBg(y,m){pre(y,m-1);pre(y,m+1);const u=BG[y+'-'+m];document.body.classList.toggle('photo',!!u);document.body.style.backgroundImage=u?`url(${u})`:''}
 function renderCal(){
   const[y,m]=ym;setBg(y,m);$('mname').textContent=MONTHS[m];$('yr').textContent=y;
   const first=new Date(y,m,1);const start=new Date(y,m,1-((first.getDay()+6)%7));
@@ -201,6 +201,7 @@ function renderCal(){
   $('weeks').innerHTML=html;
   $('dows').classList.toggle('past',iso(new Date(y,m+1,0))<todayS);
   const minD=parse(EV.map(e=>e.d).sort()[0]);$('prev').disabled=y*12+m<=minD.getFullYear()*12+minD.getMonth();
+  const lastS=[...EV.map(e=>e.d),...FEST.map(f=>f.e)].sort().pop();const maxD=parse(lastS);$('next').disabled=y*12+m>=maxD.getFullYear()*12+maxD.getMonth();
 }
 const find=id=>EV.find(e=>e.id===id)||FEST.find(f=>f.id===id);
 function inl(t){const L=[];t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>{L.push(`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);return `\u0000${L.length-1}\u0000`});
@@ -252,7 +253,7 @@ document.addEventListener('input',ev=>{const q=ev.target;if(!q.dataset.q)return;
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.q){const o=[...ev.target.closest('.pop').querySelectorAll('.opt')].find(o=>!o.hidden);if(o){const c=o.querySelector('input');c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}))}return}if(ev.key==='Escape'){if(openDD){openDD=null;renderTop()}else if(panel){panel=null;render()}}});
 $('tdy').onclick=()=>{ym=[now.getFullYear(),now.getMonth()];render()};
 $('prev').onclick=()=>{if($('prev').disabled)return;ym=ym[1]?[ym[0],ym[1]-1]:[ym[0]-1,11];render()};
-$('next').onclick=()=>{ym=ym[1]<11?[ym[0],ym[1]+1]:[ym[0]+1,0];render()};
+$('next').onclick=()=>{if($('next').disabled)return;ym=ym[1]<11?[ym[0],ym[1]+1]:[ym[0]+1,0];render()};
 const setMode=m=>{mode=m;openDD=null;$('mTop').setAttribute('aria-pressed',m==='top');$('mRight').setAttribute('aria-pressed',m==='right');render()};
 $('mTop').onclick=()=>setMode('top');$('mRight').onclick=()=>setMode('right');
 /* Откуда сайт берёт данные: Google Таблица, открытая по ссылке на просмотр */
