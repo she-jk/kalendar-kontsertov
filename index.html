@@ -73,6 +73,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.05 Unbounded,sans-serif;margin:0;letter-spaci
 .row dt{font-size:12px;color:var(--mute)}
 .row dd{margin:2px 0 0;font-size:16px}
 .row a{color:var(--acc)}
+.row dd.rt,.rt{line-height:1.5}.row dd p{margin:0 0 10px}.row dd p:last-child{margin-bottom:0}.row dd ul{margin:0 0 10px;padding-left:20px}.row dd li{margin:2px 0}
 .lu{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .lu span{font-size:14px;padding:3px 9px;border-radius:999px;background:var(--soft)}
 .lu span.mine{background:var(--acc);color:#fff}
@@ -194,6 +195,13 @@ function renderCal(){
   const minD=parse(EV.map(e=>e.d).sort()[0]);$('prev').disabled=y*12+m<=minD.getFullYear()*12+minD.getMonth();
 }
 const find=id=>EV.find(e=>e.id===id)||FEST.find(f=>f.id===id);
+function inl(t){const L=[];t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>{L.push(`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);return `\u0000${L.length-1}\u0000`});
+  t=t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{L.push(`<a href="${u}" target="_blank" rel="noopener">${host(u.replace(/&amp;/g,'&'))}</a>`);return `\u0000${L.length-1}\u0000`});
+  t=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s.,;:!?)]|$)/g,'$1<i>$2</i>');
+  return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>L[i])}
+function rich(v){if(!v)return '';return esc(v).replace(/\r/g,'').split(/\n\s*\n/).map(b=>{const ls=b.split('\n').filter(l=>l.trim());
+  if(ls.length&&ls.every(l=>/^\s*[-•–]\s+/.test(l)))return '<ul>'+ls.map(l=>'<li>'+inl(l.replace(/^\s*[-•–]\s+/,''))+'</li>').join('')+'</ul>';
+  return '<p>'+ls.map(inl).join('<br>')+'</p>'}).join('')}
 function row(t,v){return v?`<div class="row"><dt>${t}</dt><dd>${v}</dd></div>`:''}
 function panelHTML(inSide){
   const top=inSide?`<button class="back" data-close>← Фильтры</button>`:`<div class="sh"><span></span><button class="x" data-close aria-label="Закрыть">×</button></div>`;
@@ -204,8 +212,8 @@ function panelHTML(inSide){
   const e=find(panel.id);
   const back=panel.from?`<button class="back" data-day="${panel.from}">← ${esc(short(panel.from))}</button>`:'';
   const tick=!e.url?'':/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a>`:esc(e.url);
-  if(e.fest)return top+back+`<div class="card"><div class="kind">Фестиваль</div><h2>${esc(e.name)}</h2>${row('Даты',esc(short(e.s)+' – '+short(e.e)+' '+e.e.slice(0,4)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Лайнап',`<div class="lu">${e.lineup.map(a=>`<span class="${e.mine.includes(a)?'mine':''}">${esc(a)}</span>`).join('')}</div>`)}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',esc(e.desc))}</div>`;
-  return top+back+`<div class="card"><div class="kind">Концерт</div><h2>${esc(e.artist)}</h2>${row('Дата',esc(human(e.d)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',esc(e.desc))}</div>`;
+  if(e.fest)return top+back+`<div class="card"><div class="kind">Фестиваль</div><h2>${esc(e.name)}</h2>${row('Даты',esc(short(e.s)+' – '+short(e.e)+' '+e.e.slice(0,4)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Лайнап',`<div class="lu">${e.lineup.map(a=>`<span class="${e.mine.includes(a)?'mine':''}">${esc(a)}</span>`).join('')}</div>`)}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
+  return top+back+`<div class="card"><div class="kind">Концерт</div><h2>${esc(e.artist)}</h2>${row('Дата',esc(human(e.d)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
 }
 function renderDrawer(){
   const d=$('drawer');const open=mode==='top'&&!!panel;
