@@ -4,12 +4,12 @@
 <title>Концертный календарь</title>
 <meta name="claude:search" content="Концертный календарь на месяц: в клеточках сетки исполнители и страны концертов, фестивали идут полосой через несколько дней. Сверху фильтры по артисту, стране и визовому режиму с поиском, клик по концерту открывает карточку справа. Неделя с понедельника, всё на русском, прошедшие дни серые, сегодняшняя дата обведена от руки.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ecebe7,#141414);--paper:light-dark(#fff,#1f1f1f);--ink:light-dark(#151515,#f1f1f1);--mute:light-dark(#77746e,#a3a09a);--line:light-dark(#dedbd4,#363636);--soft:light-dark(#f4f3ef,#2a2a2a);--acc:#e3262b;--fest:light-dark(#151515,#f1f1f1);--festink:light-dark(#fff,#151515)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Onest,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--bf);overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 .proto{max-width:1400px;margin:0 auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;color:var(--mute)}
 .seg{display:inline-flex;background:var(--paper);border-radius:999px;padding:3px}
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app.right{grid-template-columns:minmax(0,1fr) 300px}
 .sheet{background:var(--paper);border-radius:18px;padding:24px 24px 28px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-h1{font:700 clamp(36px,5vw,60px)/1.05 Unbounded,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font:700 clamp(36px,5vw,60px)/1.05 var(--hf);margin:0;letter-spacing:-.01em}
 .yr{font-size:18px;color:var(--mute);font-weight:500;align-self:flex-end;margin-bottom:6px}
 .nav{margin-left:auto;display:flex;gap:6px}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px}
@@ -68,7 +68,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.05 Unbounded,sans-serif;margin:0;letter-spaci
 .x{border:0;background:none;font-size:24px;width:44px;height:44px;margin:-10px -10px 0 0;color:var(--mute)}
 .back{border:0;background:none;color:var(--acc);font-size:14px;padding:6px 0;margin-bottom:6px}
 .card .kind{font-size:13px;color:var(--mute)}
-.card h2{font:700 26px/1.1 Unbounded,sans-serif;margin:4px 0 14px}
+.card h2{font:700 26px/1.1 var(--hf);margin:4px 0 14px}
 .row{padding:10px 0;border-top:1px solid var(--line)}
 .row dt{font-size:12px;color:var(--mute)}
 .row dd{margin:2px 0 0;font-size:16px}
@@ -130,9 +130,14 @@ body.t .lu span{background:var(--pastc)}
 body.t .lu span.mine{background:var(--coral)}
 body.t .pop{background:var(--card)}
 body.t .tip{background:var(--navy);color:var(--cream)}
-.switch{position:fixed;top:12px;right:16px;z-index:40;display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgb(0 0 0/.2)}
-.switch button{border:0;background:none;border-radius:999px;padding:8px 14px;font:500 14px Onest,sans-serif;color:#1d3461}
-.switch button[aria-pressed=true]{background:#1d3461;color:#fff}
+:root{--hf:Unbounded,sans-serif;--bf:Onest,system-ui,sans-serif}
+body.f1{--hf:Oswald,sans-serif;--bf:Manrope,system-ui,sans-serif}
+body.f1 h1{font-size:clamp(48px,7vw,84px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+body.f2{--hf:'Playfair Display',serif;--bf:'Golos Text',system-ui,sans-serif}
+body.f2 h1{font-size:clamp(44px,6.5vw,76px);font-weight:900}
+body.f3{--hf:'Dela Gothic One',sans-serif;--bf:Inter,system-ui,sans-serif}
+body.f3 h1{font-size:clamp(40px,6vw,68px);font-weight:400}
+body.f3 .card h2{font-weight:400}
 .dot{display:none}
 @media(max-width:700px){
 .proto{padding:10px 12px 0}.app{padding:0 8px}.sheet{padding:16px 10px 18px;border-radius:14px}
@@ -150,7 +155,7 @@ header{gap:8px}.nav{width:100%;margin-left:0}.nav .todayb{margin-right:auto}
 .hint{display:none}
 }
 .hint{font-size:13px;color:var(--mute);margin-top:12px}
-</style></head><body class="t navybg s3">
+</style></head><body class="t navybg s3 f3">
 <div class="proto"><span id="upd"></span><button id="mTop" hidden></button><button id="mRight" hidden></button></div>
 <div class="app" id="app">
 <div class="sheet">
