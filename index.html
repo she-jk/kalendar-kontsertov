@@ -172,7 +172,8 @@ body.v3 .drawer .v3wrap>.sh{display:none}
 body.v3 .card{display:grid;grid-template-columns:340px 1fr;min-height:420px}
 body.v3 .card .hero{background:var(--navy);color:#fff;padding:34px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
 body.v3 .card .hero .kind{color:var(--coral);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
-body.v3 .card .hero h2{color:#fff!important;font-size:40px;margin:0}
+body.v3 .card .hero h2{color:#fff!important;font-size:40px;margin:0;min-width:0;max-width:100%;overflow-wrap:normal}
+body.v3 .card .hero{min-width:0;overflow:hidden}
 body.v3 .card .hero .when{font-size:18px;opacity:.9}
 body.v3 .card .hero .where{font-size:16px;opacity:.75}
 body.v3 .card .body{padding:30px 36px}
@@ -317,7 +318,8 @@ function v3ify(d){const c=d.querySelector('.card');if(!c)return;const kind=c.que
   if(!isList&&!body.children.length)body.innerHTML='<p class="empty">Подробностей пока нет: цену, билеты и описание добавим, как только появятся.</p>';
   c.innerHTML='';c.append(hero,body);
   if(back)hero.querySelector('.hb').prepend(back);
-  const w=document.createElement('div');w.className='v3wrap';while(d.firstChild)w.appendChild(d.firstChild);d.appendChild(w)}
+  const w=document.createElement('div');w.className='v3wrap';while(d.firstChild)w.appendChild(d.firstChild);d.appendChild(w)
+  const h2=hero.querySelector('h2');if(h2){let f=40;h2.style.fontSize=f+'px';while(f>20&&h2.scrollWidth>h2.clientWidth){f-=2;h2.style.fontSize=f+'px'}}}
 function render(){$('app').classList.toggle('right',mode==='right');renderTop();renderSide();renderCal();renderDrawer()}
 
 let lastP=-1,tipT;
