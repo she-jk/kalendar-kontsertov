@@ -155,7 +155,32 @@ header{gap:8px}.nav{width:100%;margin-left:0}.nav .todayb{margin-right:auto}
 .hint{display:none}
 }
 .hint{font-size:13px;color:var(--mute);margin-top:12px}
-</style></head><body class="t navybg s3 f3">
+
+/* === варианты карточки === */
+.scrim{position:fixed;inset:0;background:rgb(13 24 48/.55);z-index:29;display:none}
+body.v2 .scrim.on,body.v3 .scrim.on{display:block}
+body.v1 .drawer{width:min(600px,100vw);padding:34px 38px}
+body.v1 .card h2{font-size:34px}
+body.v1 .row dd{font-size:17px}
+body.v2 .drawer,body.v3 .drawer{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);transition:none;border-radius:22px;max-height:86vh;box-shadow:0 30px 90px rgb(0 0 0/.45)}
+body.v2 .drawer{width:min(720px,94vw);padding:34px 40px}
+body.v2 .card h2{font-size:36px}
+body.v2 .row dd{font-size:17px}
+body.v3 .drawer{width:min(1000px,94vw);padding:0;overflow:hidden;display:flex;flex-direction:column}
+body.v3 .drawer .v3wrap{overflow:auto}
+body.v3 .drawer .v3wrap>.sh{display:none}
+body.v3 .card{display:grid;grid-template-columns:340px 1fr;min-height:420px}
+body.v3 .card .hero{background:var(--navy);color:#fff;padding:34px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
+body.v3 .card .hero .kind{color:var(--coral);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+body.v3 .card .hero h2{color:#fff!important;font-size:40px;margin:0}
+body.v3 .card .hero .when{font-size:18px;opacity:.9}
+body.v3 .card .hero .where{font-size:16px;opacity:.75}
+body.v3 .card .body{padding:30px 36px}
+body.v3 .card .body .row:first-child{border-top:0}
+body.v3 .card .body .row dd{font-size:17px}
+body.v3 .hero .hb{display:flex;gap:8px;margin-top:auto}
+body.v3 .hero button{border:1px solid rgb(255 255 255/.35);background:none;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+</style></head><body class="t navybg s3 f3 v3">
 <div class="proto"><span id="upd"></span><button id="mTop" hidden></button><button id="mRight" hidden></button></div>
 <div class="app" id="app">
 <div class="sheet">
@@ -167,7 +192,7 @@ header{gap:8px}.nav{width:100%;margin-left:0}.nav .todayb{margin-right:auto}
 <aside class="side" id="side" hidden></aside>
 </div>
 <div class="tip" id="tip" role="status"></div>
-<div class="drawer" id="drawer" aria-hidden="true"></div>
+<div class="scrim" id="scrim" data-close></div><div class="drawer" id="drawer" aria-hidden="true"></div>
 <script>
 {
 /* Фразы для клика по прошедшему дню или концерту: дописывай новые строки сюда */
@@ -271,14 +296,28 @@ function panelHTML(inSide){
   const e=find(panel.id);
   const back=panel.from?`<button class="back" data-day="${panel.from}">← ${esc(short(panel.from))}</button>`:'';
   const tick=!e.url?'':/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a>`:esc(e.url);
-  if(e.fest)return top+back+`<div class="card"><div class="kind">Фестиваль</div><h2>${esc(e.name)}</h2>${row('Даты',esc(short(e.s)+' – '+short(e.e)+' '+e.e.slice(0,4)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Лайнап',`<div class="lu">${e.lineup.map(a=>`<span class="${e.mine.includes(a)?'mine':''}">${esc(a)}</span>`).join('')}</div>`)}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
-  return top+back+`<div class="card"><div class="kind">Концерт</div><h2>${esc(e.artist)}</h2>${row('Дата',esc(human(e.d)))}${row('Страна, город',esc(e.country+', '+e.city))}${row('Визовый режим',esc(e.visa))}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
+  if(e.fest)return top+back+`<div class="card"><div class="kind">Фестиваль</div><h2>${esc(e.name)}</h2>${row('Даты',esc(short(e.s)+' – '+short(e.e)+' '+e.e.slice(0,4)))}${row('Страна, город',esc(e.country+', '+e.city+(e.visa?' ('+visaTxt(e.visa)+')':'')))}${row('Лайнап',`<div class="lu">${e.lineup.map(a=>`<span class="${e.mine.includes(a)?'mine':''}">${esc(a)}</span>`).join('')}</div>`)}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
+  return top+back+`<div class="card"><div class="kind">Концерт</div><h2>${esc(e.artist)}</h2>${row('Дата',esc(human(e.d)))}${row('Страна, город',esc(e.country+', '+e.city+(e.visa?' ('+visaTxt(e.visa)+')':'')))}${row('Стоимость',esc(e.price))}${row('Где купить билет',tick)}${row('Описание',rich(e.desc))}</div>`;
 }
 function renderDrawer(){
   const d=$('drawer');const open=mode==='top'&&!!panel;
   d.classList.toggle('open',open);d.setAttribute('aria-hidden',!open);
-  if(open)d.innerHTML=panelHTML(false);
+  $('scrim').classList.toggle('on',open);
+  if(open){d.innerHTML=panelHTML(false);if(document.body.classList.contains('v3'))v3ify(d)}
 }
+const visaTxt=v=>v==='Шенген'?v:v.charAt(0).toLowerCase()+v.slice(1);
+function v3ify(d){const c=d.querySelector('.card');if(!c)return;const kind=c.querySelector('.kind'),h=c.querySelector('h2');const rows=[...c.querySelectorAll('.row')];
+  const get=t=>{const r=rows.find(r=>r.querySelector('dt')&&r.querySelector('dt').textContent===t);return r?r.querySelector('dd').innerHTML:''};
+  const back=d.querySelector('.back');const hero=document.createElement('div');hero.className='hero';
+  const isList=!rows.length;
+  hero.innerHTML=`<div class="kind">${kind.textContent}</div>`+h.outerHTML+(isList?'':`<div class="when">${get('Дата')||get('Даты')}</div><div class="where">${get('Страна, город')}</div>`)+`<div class="hb"><button data-close>Закрыть ✕</button></div>`;
+  const body=document.createElement('div');body.className='body';
+  if(isList){[...c.children].forEach(ch=>{if(ch!==kind&&ch!==h)body.appendChild(ch)})}
+  else rows.forEach(r=>{const t=r.querySelector('dt').textContent;if(t!=='Дата'&&t!=='Даты'&&t!=='Страна, город')body.appendChild(r)});
+  if(!isList&&!body.children.length)body.innerHTML='<p class="empty">Подробностей пока нет: цену, билеты и описание добавим, как только появятся.</p>';
+  c.innerHTML='';c.append(hero,body);
+  if(back)hero.querySelector('.hb').prepend(back);
+  const w=document.createElement('div');w.className='v3wrap';while(d.firstChild)w.appendChild(d.firstChild);d.appendChild(w)}
 function render(){$('app').classList.toggle('right',mode==='right');renderTop();renderSide();renderCal();renderDrawer()}
 
 let lastP=-1,tipT;
