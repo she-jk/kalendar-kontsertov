@@ -175,7 +175,7 @@ const CIRCLE='<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M30 4C18 1 5 
 const dayItems=s=>[...FEST.filter(f=>ok(f)&&f.s<=s&&f.e>=s),...EV.filter(e=>e.d===s&&ok(e))];
 const mobile=()=>matchMedia('(max-width:700px)').matches;
 /* Фоновые фото по месяцам: ключ — год-месяц (месяц с 0: 0 = январь, 11 = декабрь) */
-const BG={"2026-11": "img/p1.jpg", "2027-0": "img/p5.jpg", "2027-1": "img/p3.jpg", "2027-2": "img/p2.jpg", "2027-3": "img/p4.jpg", "2027-4": "img/p0.jpg"};
+const BG={"2026-11": "img/dec.jpg", "2027-5": "img/p1.jpg", "2027-0": "img/p5.jpg", "2027-1": "img/p3.jpg", "2027-2": "img/p2.jpg", "2027-3": "img/p4.jpg", "2027-4": "img/p0.jpg"};
 Object.values(BG).forEach(u=>{const i=new Image();i.src=u});
 function setBg(y,m){const u=BG[y+'-'+m];document.body.classList.toggle('photo',!!u);document.body.style.backgroundImage=u?`url(${u})`:''}
 function renderCal(){
