@@ -32,6 +32,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.05 var(--hf);margin:0;letter-spacing:-.01em}
 .pop[hidden]{display:none}
 .opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:14px;cursor:pointer}
 .opt:hover{background:var(--soft)}
+.allrow{display:flex;gap:6px;margin:0 0 6px}.allrow button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;color:var(--acc);cursor:pointer}.allrow button:hover{background:var(--soft)}
 .opt input{width:16px;height:16px;accent-color:var(--acc)}
 .opt small{margin-left:auto;color:var(--mute)}
 .q{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-bottom:6px}.q:focus{outline:2px solid var(--acc);outline-offset:-1px}.opt[hidden],.none[hidden]{display:none}.none{font-size:14px;color:var(--mute);padding:6px 8px}
@@ -230,14 +231,15 @@ const now=new Date();let ym=[now.getFullYear(),now.getMonth()];
 let panel=null; // {type:'day',d} | {type:'ev',id,from}
 const $=id=>document.getElementById(id);
 
+const lbl=k=>`${LABEL[k]}${F[k].size?' · '+(F[k].size===OPTS[k].length?'все':F[k].size>OPTS[k].length/2?'все −'+(OPTS[k].length-F[k].size):F[k].size):''} ▾`;
 function optList(k){return OPTS[k].map(v=>`<label class="opt"><input type="checkbox" data-k="${k}" value="${esc(v)}"${F[k].has(v)?' checked':''}>${esc(v)}<small>${count(k,v)}</small></label>`).join('')}
 let openDD=null;
 const norm=t=>t.toLowerCase().replace(/ё/g,'е');
 function filterPop(pop,q){let n=0;pop.querySelectorAll('.opt').forEach(o=>{const m=norm(o.textContent).includes(norm(q));o.hidden=!m;n+=m});pop.querySelector('.none').hidden=n>0}
-function syncBtns(){Object.keys(F).forEach(k=>{const b=document.querySelector(`[data-dd="${k}"]`);if(!b)return;b.className=F[k].size?'on':'';b.textContent=`${LABEL[k]}${F[k].size?' · '+F[k].size:''} ▾`});const r=document.querySelector('#topbar [data-reset]');if(r)r.hidden=!any()}
+function syncBtns(){Object.keys(F).forEach(k=>{const b=document.querySelector(`[data-dd="${k}"]`);if(!b)return;b.className=F[k].size?'on':'';b.textContent=lbl(k)});const r=document.querySelector('#topbar [data-reset]');if(r)r.hidden=!any()}
 function renderTop(){
   if(mode!=='top'){$('topbar').innerHTML='';return}
-  $('topbar').innerHTML=Object.keys(F).map(k=>`<div class="dd"><button data-dd="${k}" class="${F[k].size?'on':''}" aria-expanded="${openDD===k}">${LABEL[k]}${F[k].size?' · '+F[k].size:''} ▾</button><div class="pop"${openDD===k?'':' hidden'}>${k==='visa'?'':`<input class="q" data-q="${k}" placeholder="Начни вводить…" autocomplete="off">`}<div class="ol">${optList(k)}</div><div class="none" hidden>Ничего не найдено</div></div></div>`).join('')+`<button class="reset" data-reset${any()?'':' hidden'}>Сбросить</button>`;
+  $('topbar').innerHTML=Object.keys(F).map(k=>`<div class="dd"><button data-dd="${k}" class="${F[k].size?'on':''}" aria-expanded="${openDD===k}">${lbl(k)}</button><div class="pop"${openDD===k?'':' hidden'}>${k==='visa'?'':`<input class="q" data-q="${k}" placeholder="Начни вводить…" autocomplete="off">`}<div class="allrow"><button data-all="${k}">Выбрать все</button><button data-none="${k}">Снять все</button></div><div class="ol">${optList(k)}</div><div class="none" hidden>Ничего не найдено</div></div></div>`).join('')+`<button class="reset" data-reset${any()?'':' hidden'}>Сбросить</button>`;
 }
 function renderSide(){
   const s=$('side');
@@ -330,6 +332,7 @@ document.addEventListener('click',ev=>{
   const t=ev.target;
   if(t.closest('#weeks')&&isPast(t)){pastTip(ev.clientX,ev.clientY);return}
   const dd=t.closest('[data-dd]');if(dd){openDD=openDD===dd.dataset.dd?null:dd.dataset.dd;renderTop();const q=openDD&&document.querySelector(`[data-q="${openDD}"]`);if(q)q.focus();return}
+  const al=t.closest('[data-all],[data-none]');if(al){const k=al.dataset.all||al.dataset.none;F[k]=new Set(al.dataset.all?OPTS[k]:[]);const pop=al.closest('.pop');pop.querySelector('.ol').innerHTML=optList(k);const q=pop.querySelector('.q');if(q){q.value='';filterPop(pop,'')}syncBtns();renderCal();if(panel)renderDrawer();return}
   if(t.closest('.pop'))return;
   if(t.closest('[data-reset]')){Object.values(F).forEach(s=>s.clear());render();return}
   if(t.closest('[data-close]')){panel=null;render();return}
