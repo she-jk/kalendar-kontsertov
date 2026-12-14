@@ -342,7 +342,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{const c=ev.target;if(!c.dataset.k)return;const s=F[c.dataset.k];c.checked?s.add(c.value):s.delete(c.value);
   renderCal();if(panel)renderDrawer();
-  if(mode==='top'){syncBtns();const pop=c.closest('.pop'),q=pop&&pop.querySelector('.q');if(q){q.value='';filterPop(pop,'');q.focus()}}else renderSide()});
+  if(mode==='top'){syncBtns();const pop=c.closest('.pop'),q=pop&&pop.querySelector('.q');if(q&&q.value){q.value='';filterPop(pop,'');q.focus({preventScroll:true})}}else renderSide()});
 document.addEventListener('input',ev=>{const q=ev.target;if(!q.dataset.q)return;filterPop(q.closest('.pop'),q.value)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.q){const o=[...ev.target.closest('.pop').querySelectorAll('.opt')].find(o=>!o.hidden);if(o){const c=o.querySelector('input');c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}))}return}if(ev.key==='Escape'){if(openDD){openDD=null;renderTop()}else if(panel){panel=null;render()}}});
 $('tdy').onclick=()=>{ym=[now.getFullYear(),now.getMonth()];render()};
